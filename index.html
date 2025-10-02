@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>happy birthday yaashree ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg1: #ffdde1;
+      --bg2: #ee9ca7;
+      --red: #d7263d;
+      --dark: #5a0d1a;
+      --light: #fff6f8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      display: grid;
+      place-items: center;
+      font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans';
+      color: var(--dark);
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow: hidden;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.25;
+    }
+
+    .heart {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: var(--red);
+      transform: rotate(45deg);
+      border-radius: 4px;
+      animation: float 12s linear infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: var(--red);
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      left: -9px;
+      top: 0;
+    }
+
+    .heart::after {
+      left: 0;
+      top: -9px;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) rotate(45deg) scale(0.8);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(-20vh) rotate(45deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: min(820px, 92vw);
+      background: radial-gradient(120% 120% at 10% 10%, #ffffffdd 0%, #fff6f8cc 60%, #ffffffbf 100%);
+      border: 1px solid #ffffff66;
+      box-shadow: 0 20px 40px rgba(90, 13, 26, 0.25);
+      border-radius: 28px;
+      padding: 32px 28px 24px;
+      backdrop-filter: blur(6px);
+    }
+
+    .title {
+      text-align: center;
+    }
+
+    .title h1 {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 6vw, 48px);
+      color: var(--dark);
+    }
+
+    blockquote {
+      margin: 28px auto 18px;
+      padding: 20px 22px;
+      border-left: 6px solid var(--red);
+      background: #fff0f3;
+      border-radius: 16px;
+      font-size: clamp(18px, 3.2vw, 24px);
+      line-height: 1.6;
+      color: #6c1020;
+      font-weight: 500;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    button {
+      appearance: none;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: white;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--dark);
+      outline: 1px solid #8c2131;
+    }
+
+    footer {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 12px;
+      color: #6c1020;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hearts"></div>
+
+  <main class="card">
+    <div class="title">
+      <h1>happy birthday, yaashree ♡</h1>
+    </div>
+
+    <blockquote id="compliment"></blockquote>
+
+    <div class="btn-row">
+      <button class="btn-primary" id="newBtn">Another one</button>
+      <button class="btn-ghost" id="copyBtn">Copy</button>
+      <button class="btn-primary" id="motivateBtn">Pick me up</button>
+    </div>
+
+    <footer>I love you.</footer>
+  </main>
+
+  <script>
+    const compliments = [
+      "Babe your laugh is my favorite sound in the world.",
+      "Your curiosity and observentaness makes every walk and conversation feel like a tiny adventure.",
+      "You have a way of making people feel truly seen.",
+      "Your determination, even though tough times, quietly inspires me in way I don't express.",
+      "The kindness you show strangers says so much. I don't know how do it tbh. Like how do you have so much love to give to randos?",
+      "You balance grace and goofiness.",
+      "I love it when your eyes do that little sparkle when you're excited. Your eyes are so deep and playful",
+      "You're effortlessly elegant, even in the little everyday moments.",
+      "The way you take care of feelings is so good. Your thoughtfulness is art.",
+      "You ask brilliant questions that open up whole new ways of thinking.",
+      "Your hugs are safe and, warm.",
+      "Your resilience is quiet but powerful. Like you've been so quitely resilient in and I admire that so much.",
+      "Your smile turns ordinary days romantic.",
+      "You have a poet's sense for writing and a scientist's way for thinking about things. It's a rare combination that makes you so good at what you do.",
+      "I love growing old with you. Or even just watch you grow.",
+      "You make people braver just by believing in them.",
+      "You're so sexy and beautiful. That's not just me being biased, it's true.",
+      "You are able to make everyone calm in a way that is just nor possible.",
+      "The way you celebrate tiny wins makes life feel big and sparkling.",
+      "You turn simple things into romantic things.",
+      "You listen to understand, in a way that is really deep.",
+      "You're so playful and fun, but also deep.  ",
+      "You get better every day and just never give up. I am just lucky to see that",
+      "You make love feel easy, honest, and tender.",
+      "You are the best part of my favorite memories and the most exciting part of what's next."
+    ];
+
+    const motivations = [
+      "You've already gotten through harder things. Today is no match for you.",
+      "Take a breath, smile: you’re doing better than you think.",
+      "You bring value just by existing — the rest is bonus.",
+      "You’ve done trickier things than this. Trust yourself.",
+      "Every small step you take today is progress worth celebrating.",
+      " Give yourself credit.",
+      "You’re capable.",
+      "You're a hero.",
+      "You already shine brighter than your doubts.",
+      "This crash out doesn’t define you. Your persistence does."
+    ];
+
+    const el = document.getElementById('compliment');
+
+    function showRandom(arr) {
+      const idx = Math.floor(Math.random() * arr.length);
+      el.textContent = '“' + arr[idx] + '”';
+    }
+
+    document.getElementById('newBtn').addEventListener('click', () => showRandom(compliments));
+    document.getElementById('motivateBtn').addEventListener('click', () => showRandom(motivations));
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      navigator.clipboard.writeText(el.textContent.replace(/^“|”$/g, ''));
+    });
+
+    showRandom(compliments);
+  </script>
+</body>
+
+</html>
